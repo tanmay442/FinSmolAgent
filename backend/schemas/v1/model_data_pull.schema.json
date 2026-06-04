@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backend/schemas/v1/model_data_pull.schema.json",
+  "title": "ModelDataPullV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ticker", "historicals"],
+  "properties": {
+    "ticker": {
+      "type": "string",
+      "maxLength": 12,
+      "pattern": "^[A-Z.]+$"
+    },
+    "as_of_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "historicals": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "consensus": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backend/schemas/v1/valuation_package_parse.schema.json",
+  "title": "ValuationPackageParseV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fund", "as_of", "portcos"],
+  "properties": {
+    "fund": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9 ._-]+$"
+    },
+    "as_of": {
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^[0-9-]+$"
+    },
+    "portcos": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["portco_id", "reported_fv", "method"],
+        "properties": {
+          "portco_id": {
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "reported_fv": {
+            "type": "number"
+          },
+          "method": {
+            "enum": ["market_multiple", "dcf", "recent_round", "cost", "other"]
+          }
+        }
+      }
+    }
+  }
+}

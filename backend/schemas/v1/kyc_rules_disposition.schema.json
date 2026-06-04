@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backend/schemas/v1/kyc_rules_disposition.schema.json",
+  "title": "KycRulesDispositionV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "risk_rating",
+    "disposition",
+    "missing_documents",
+    "escalation_reasons",
+    "rule_outcomes"
+  ],
+  "properties": {
+    "risk_rating": {
+      "enum": ["low", "medium", "high"]
+    },
+    "disposition": {
+      "enum": ["clear", "request-docs", "escalate-EDD", "decline-recommend"]
+    },
+    "missing_documents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "escalation_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "rule_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule_id", "outcome", "evidence"],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "outcome": {
+            "enum": ["pass", "fail", "n/a"]
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    }
+  }
+}

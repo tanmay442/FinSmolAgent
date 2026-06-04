@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backend/schemas/v1/kyc_doc_parse.schema.json",
+  "title": "KycDocParseV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packet_id", "entity", "ubos"],
+  "properties": {
+    "packet_id": {
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["legal_name", "country"],
+      "properties": {
+        "legal_name": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9 .,&_/-]+$"
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 2,
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "ubos": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "pct"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "pattern": "^[A-Za-z0-9 .,'_-]+$"
+          },
+          "pct": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

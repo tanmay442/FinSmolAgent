@@ -1,0 +1,33 @@
+{
+  "components": {
+    "earnings-reviewer": {
+      "source": "financial-services/plugins/agent-plugins/earnings-reviewer",
+      "extracted_prompts": "backend/prompts/earnings-reviewer",
+      "extracted_manifest": "backend/agent_manifests/earnings-reviewer"
+    },
+    "market-researcher": {
+      "source": "financial-services/plugins/agent-plugins/market-researcher",
+      "extracted_prompts": "backend/prompts/market-researcher",
+      "extracted_manifest": "backend/agent_manifests/market-researcher"
+    },
+    "model-builder": {
+      "source": "financial-services/plugins/agent-plugins/model-builder",
+      "extracted_prompts": "backend/prompts/model-builder",
+      "extracted_manifest": "backend/agent_manifests/model-builder"
+    },
+    "valuation-reviewer": {
+      "source": "financial-services/plugins/agent-plugins/valuation-reviewer",
+      "extracted_prompts": "backend/prompts/valuation-reviewer",
+      "extracted_manifest": "backend/agent_manifests/valuation-reviewer"
+    },
+    "kyc-screener": {
+      "source": "financial-services/plugins/agent-plugins/kyc-screener",
+      "extracted_prompts": "backend/prompts/kyc-screener",
+      "extracted_manifest": "backend/agent_manifests/kyc-screener"
+    }
+  },
+  "schemas": {
+    "registry": "backend/schemas/v1/schema_registry.json",
+    "version": "v1"
+  }
+}

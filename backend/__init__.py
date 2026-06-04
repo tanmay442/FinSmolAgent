@@ -1,0 +1,1 @@
+"""FinSmolAgent backend package."""

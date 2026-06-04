@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "schemas": {
+    "earnings_transcript_extraction": "backend/schemas/v1/earnings_transcript_extraction.schema.json",
+    "market_sector_facts": "backend/schemas/v1/market_sector_facts.schema.json",
+    "model_data_pull": "backend/schemas/v1/model_data_pull.schema.json",
+    "valuation_package_parse": "backend/schemas/v1/valuation_package_parse.schema.json",
+    "kyc_doc_parse": "backend/schemas/v1/kyc_doc_parse.schema.json",
+    "kyc_rules_disposition": "backend/schemas/v1/kyc_rules_disposition.schema.json"
+  }
+}

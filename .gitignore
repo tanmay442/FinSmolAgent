@@ -1,0 +1,13 @@
+.venv
+node_modules
+dist
+build
+__pycache__
+.env
+session.md
+*.pyc
+smolagentdoc.md
+logs/
+*.tsbuildinfo
+vite.config.d.ts
+vite.config.js
